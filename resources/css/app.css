@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+
+
+/* 1. Fix Dark Mode Strategy for v4 */
+/* This tells Tailwind to use the .dark class on the <html> tag */
+@variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-tajawal: "Tajawal", sans-serif;
+    --color-brand: var(--color-red-600);
+}
+
+/* 2. Dynamic Font & Global RTL Adjustments */
+:root {
+    --font-title: 'Bruno Ace';
+    --font-text: 'Montserrat';
+    font-family: var(--font-title);
+}
+
+/* When the HTML dir is RTL, swap the font and adjust line height */
+[dir="rtl"] {
+    --font-title: var(--font-tajawal);
+    line-height: 1.8;
+}
+
+html {
+    font-size: 110%;
+}
+
+body {
+    overflow-x: hidden;
+    font-family: var(--font-text);
+    font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-title);
+}
+
+/* 5. Custom Swiper & Scrollbar Styles */
+.swiper-pagination .swiper-pagination-bullet {
+    @apply bg-neutral-400 dark:bg-neutral-600;
+}
+
+.swiper-pagination .swiper-pagination-bullet-active {
+    @apply bg-brand;
+    /* Using your new brand variable */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-neutral-100 dark:bg-neutral-900 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-brand rounded-full;
+}
+
+*::selection {
+    @apply bg-red-600 text-white;
+}
+
+.fi-prose pre {
+    @apply relative dark:bg-neutral-900/80 bg-neutral-100/80 rounded-2xl border dark:border-neutral-800 border-neutral-300 p-6 shadow-2xl my-8;
+    overflow-x: auto;
+    position: relative;
+    padding-top: 2.5rem;
+}
+
+.fi-prose pre .copy-code-button {
+    @apply absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-xs font-sans font-bold dark:bg-neutral-800 bg-neutral-200 dark:text-neutral-300 text-neutral-600 rounded-md border dark:border-neutral-700 border-neutral-300 hover:scale-105 cursor-pointer z-10;
+}
+
+.fi-prose pre::before {
+    content: "•••";
+    @apply absolute top-2 left-4 dark:text-neutral-600 text-neutral-300 tracking-widest text-3xl;
+}
+
+.fi-prose code {
+    @apply text-sm leading-relaxed;
+    background: transparent !important;
+    font-family: "JetBrains Mono";
+    line-height: 2;
+}
+
+/* Fix for Tailwind Typography (Prose) in RTL */
+[dir="rtl"] .fi-prose {
+    text-align: right !important;
+    direction: ltr !important;
+}
+
+[dir="rtl"] .fi-prose ul,
+[dir="rtl"] .fi-prose ol {
+    padding-right: 1.625em;
+    /* Moves list padding to the right */
+    padding-left: 0;
+}
+
+[dir="rtl"] .fi-prose blockquote {
+    border-right-width: 0.25rem;
+    /* Moves the quote border to the right */
+    border-left-width: 0;
+    padding-right: 1rem;
+    padding-left: 0;
+}
+
+[dir="rtl"] .fi-prose pre,
+[dir="rtl"] .fi-prose code {
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* Ensure list markers are visible */
+.fi-prose ul {
+    list-style-type: disc !important;
+    padding-inline-start: 1.5rem !important;
+}
+
+.fi-prose ol {
+    list-style-type: decimal !important;
+    padding-inline-start: 1.5rem !important;
+}
+
+.fi-prose li {
+    display: list-item !important;
+    margin-bottom: 0.5rem;
+}
+
+/* RTL Specific Fixes */
+[dir="rtl"] .fi-prose ul,
+[dir="rtl"] .fi-prose ol {
+    padding-inline-start: 0 !important;
+    padding-inline-end: 1.5rem !important;
+    direction: rtl !important;
+}
+
+/* Ensure markers inherit the brand color for that Pro-Grade look */
+.fi-prose ul li::marker,
+.fi-prose ol li::marker {
+    @apply text-red-600 font-bold;
+}
+
+.fi-prose img {
+    width: clamp(250px, 100%, 300px);
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    margin: 2rem auto;
+    display: block;
+}
+
+/* 1. The Table Container */
+.fi-prose table {
+    width: 100%;
+    margin: 2rem 0;
+    border-collapse: collapse;
+
+    /* Responsive Magic: Makes the table scroll horizontally on mobile */
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Smooth scrolling on iOS */
+}
+
+/* 2. Table Cells & Spacing */
+.fi-prose table th,
+.fi-prose table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border: 1px solid #e5e5e5;
+    /* Tailwind neutral-200 */
+}
+
+/* 3. Table Headers */
+.fi-prose table th {
+    font-weight: 600;
+    background-color: #f5f5f5;
+    /* Tailwind neutral-100 */
+}
+
+/* 4. Dark Mode Adjustments */
+.dark .fi-prose table th,
+.dark .fi-prose table td {
+    border-color: #404040;
+    /* Tailwind neutral-700 */
+}
+
+.dark .fi-prose table th {
+    background-color: #262626;
+    /* Tailwind neutral-800 */
+}
+
+h3 code,
+p code {
+    color: red;
+    font-weight: 900;
+}
+
+pre code.hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 1em
+}
+
+code.hljs {
+    padding: 3px 5px
+}
+
+.hljs {
+    @apply text-black dark:text-white
+}
+
+.hljs-keyword,
+.hljs-link,
+.hljs-literal,
+.hljs-section,
+.hljs-selector-tag {
+    /* color: lime */
+    color: #FFF
+}
+
+.hljs-addition,
+.hljs-attribute,
+.hljs-built_in,
+.hljs-bullet,
+.hljs-name,
+.hljs-string,
+.hljs-symbol,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-title,
+.hljs-type,
+.hljs-variable {
+    color: #ff0000
+}
+
+.hljs-comment,
+.hljs-deletion,
+.hljs-meta,
+.hljs-quote {
+    color: #979797
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-literal,
+.hljs-name,
+.hljs-section,
+.hljs-selector-tag,
+.hljs-strong,
+.hljs-title,
+.hljs-type {
+    font-weight: 700
+}
+
+.hljs-emphasis {
+    font-style: italic
+}
