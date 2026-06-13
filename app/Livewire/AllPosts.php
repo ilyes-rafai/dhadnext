@@ -63,12 +63,13 @@ class AllPosts extends Component
         if (!empty($this->search)) {
             $query->where(function ($q) {
                 $q->where('title_en', 'like', '%' . $this->search . '%')
-                    ->orWhere('title_ar', 'like', '%' . $this->search . '%')
-                    ->orWhere('title_fr', 'like', '%' . $this->search . '%')
+                    // ->orWhere('title_ar', 'like', '%' . $this->search . '%')
+                    // ->orWhere('title_fr', 'like', '%' . $this->search . '%')
                     // Search in JSON content columns
                     ->orWhere('content_en', 'like', '%' . $this->search . '%')
-                    ->orWhere('content_ar', 'like', '%' . $this->search . '%')
-                    ->orWhere('content_fr', 'like', '%' . $this->search . '%');
+                    // ->orWhere('content_ar', 'like', '%' . $this->search . '%')
+                    // ->orWhere('content_fr', 'like', '%' . $this->search . '%')
+                ;
             });
         }
 

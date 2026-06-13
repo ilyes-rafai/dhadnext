@@ -19,7 +19,7 @@
                     <span class="text-[#FF0000]">{{ __('hero.tagline_2') }}</span>
                 </h1>
 
-                <p class="mt-6 text-lg leading-8 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+                <p class="mt-6 sm:text-lg sm:leading-8 text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
                     {!! __('hero.description') !!}
                 </p>
 

@@ -4,7 +4,7 @@
     <div class="aspect-video w-full overflow-hidden select-none">
         @if($post->thumbnail)
             <img src="{{ asset('img/' . $post->thumbnail) }}" alt="{{ $post->title }}" loading="lazy"
-                class="h-full w-full object-cover">
+                class="h-full w-full object-contain">
         @else
             <div class="flex h-full items-center justify-center text-neutral-400">
                 <svg class="h-8 w-8 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">

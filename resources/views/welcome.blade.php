@@ -1,4 +1,4 @@
-<x-layouts.app title="Welcome to my Blog">
+<x-layouts.app title="DHAD Next | Full-Stack Architecture & Offensive Security">
 
 
     <x-hero />

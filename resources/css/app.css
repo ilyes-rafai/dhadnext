@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Poppins:ital,wght@0,100..900;1,100..900&display=swap');
 
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
@@ -22,7 +22,7 @@
 /* 2. Dynamic Font & Global RTL Adjustments */
 :root {
     --font-title: 'Bruno Ace';
-    --font-text: 'Montserrat';
+    --font-text: 'Poppins';
     font-family: var(--font-title);
 }
 

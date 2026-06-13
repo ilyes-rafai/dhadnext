@@ -23,19 +23,18 @@
                         </a>
                     @endforeach
                 </div>
+
+                <div class="flex justify-center mt-8">
+                    <x-social-share :title="$post->title" />
+                </div>
             </header>
 
-            @if($post->thumbnail)
-                <div class="mb-16 overflow-hidden rounded-3xl shadow-2xl w-full sm:w-xl block mx-auto">
-                    <img src="{{ asset('img/' . $post->thumbnail) }}" alt="{{ $post->title }}"
-                        class="aspect-video w-full object-cover">
-                </div>
-            @endif
-
-            {{-- <div
-                class="fi-prose dark:prose-invert prose-red mx-auto lg:prose-lg text-neutral-800 dark:text-neutral-300">
-                {!! $post->content['html'] ?? $post->content !!}
-            </div> --}}
+            {{-- @if($post->thumbnail)
+            <div class="mb-16 overflow-hidden rounded-3xl shadow-2xl w-full sm:w-xl block mx-auto">
+                <img src="{{ asset('img/' . $post->thumbnail) }}" alt="{{ $post->title }}"
+                    class="aspect-video w-full object-cover">
+            </div>
+            @endif --}}
 
             <div
                 class="fi-prose dark:prose-invert prose-red mx-auto lg:prose-lg text-neutral-800 dark:text-neutral-300">
@@ -45,15 +44,18 @@
             <livewire:post-comments :post="$post" />
 
             <footer class="mt-16 border-t border-neutral-200 pt-10 dark:border-neutral-800">
-                <div class="flex items-center justify-between">
-                    <a href="{{ route('posts.index') }}" class="text-sm font-semibold text-red-600 hover:text-red-500">
-                        {{ __('Retour aux articles') }} <span
-                            class="{{ app()->getLocale() === 'ar' ? 'mr-2' : 'ml-2' }} transition-transform {{ app()->getLocale() === 'ar' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1' }}"
-                            aria-hidden="true">{{ app()->getLocale() === 'ar' ? '←' : '→' }}</span>
+                <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                    <a href="{{ route('posts.index') }}"
+                        class="group text-sm font-semibold text-red-600 hover:text-red-500">
+                        {{ __('Back to articles') }}
+                        <span
+                            class="inline-block transition-transform {{ app()->getLocale() === 'ar' ? 'mr-2 group-hover:-translate-x-1' : 'ml-2 group-hover:translate-x-1' }}"
+                            aria-hidden="true">
+                            {{ app()->getLocale() === 'ar' ? '←' : '→' }}
+                        </span>
                     </a>
-                    <div class="flex gap-4">
-                        {{-- Social Icons here --}}
-                    </div>
+
+                    <x-social-share :title="$post->title" />
                 </div>
             </footer>
         </article>

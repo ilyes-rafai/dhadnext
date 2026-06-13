@@ -93,7 +93,7 @@
                     <div
                         class="border-t dark:border-neutral-800 border-neutral-300 my-4 pt-4 flex justify-between items-center">
                         <x-theme />
-                        <x-language-switcher />
+                        {{-- <x-language-switcher /> --}}
                     </div>
                 </div>
             </div>
